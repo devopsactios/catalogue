@@ -4,6 +4,7 @@ env:
    project: "roboshop"
    component: "catalogue"
    region: us-east-1
+   acc_id: 117873461274
    
 
 jobs:
