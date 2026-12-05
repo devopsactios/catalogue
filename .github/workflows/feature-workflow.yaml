@@ -6,6 +6,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
        - name: checkout code
-         uses: actions/checkout@v6 
+         uses: actions/checkout@v6
+         
+       - name: read package.json version
+         run: |
+            APP_VERSION=$(jq -r .version package.json)
+            echo "APP_VERSION=$APP_VERSION" >> $GITHUB_ENV
     
   
