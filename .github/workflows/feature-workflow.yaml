@@ -1,0 +1,11 @@
+name: feature-pipeline
+on:  workflow_dispatch
+
+jobs:
+   trigger:
+    runs-on: ubuntu-latest
+    steps:
+       - name: checkout code
+         uses: actions/checkout@v6 
+    
+  
