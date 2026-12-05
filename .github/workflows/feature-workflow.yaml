@@ -37,12 +37,15 @@ jobs:
          uses:  aws-actions/amazon-ecr-login@v2
        - name: Create ECR repository if not exists
          run: |
-            aws ecr describe-repositories \
+            if aws ecr describe-repositories \
                --repository-names ${project}/${component} \
-               --region ${region} || \ 
-            aws ecr create-repository \
-               --repository-name ${project}/${component} \
-               --region ${region}
+               --region ${region} > /dev/null 2>&1; then
+            else 
+               echo "Creating ECR repository...
+               aws ecr create-repository \
+                  --repository-name ${project}/${component} \
+                  --region ${region}
+            fi
        - name: build image
          run: |  
             docker build -t  ${acc_id}.dkr.ecr.us-east-1.amazonaws.com/${project}/${component}:${APP_VERSION} .
