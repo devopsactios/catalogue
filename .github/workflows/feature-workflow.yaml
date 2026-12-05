@@ -3,7 +3,7 @@ on:  workflow_dispatch
 env:
    project: "roboshop"
    component: "catalogue"
-   #region: us-east-1
+   region: us-east-1
    acc_id: 117873461274
    
 
@@ -35,7 +35,14 @@ jobs:
        - name:  Login to Amazon ECR
          id: login-ecr
          uses:  aws-actions/amazon-ecr-login@v2
-         
+       - name: Create ECR repository if not exists
+         run: |
+            aws ecr describe-repositories \
+               --repository-names ${project}/${component} \
+               --region ${region} || \ 
+            aws ecr create-repository \
+               --repository-name ${project}/${component} \
+               --region ${region}
        - name: build image
          run: |  
             docker build -t  ${acc_id}.dkr.ecr.us-east-1.amazonaws.com/${project}/${component}:${APP_VERSION} .
