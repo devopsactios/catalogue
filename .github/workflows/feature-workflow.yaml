@@ -16,5 +16,8 @@ jobs:
        - name: check app version
          run: |
             echo "APP_VERSION=$APP_VERSION"
+            
+       - name: install dependencies
+         run: npm install
     
   
